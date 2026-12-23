@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyAI – AI Powered Study Companion</title>
+    <meta
+      name="description"
+      content="Transform your notes and textbooks into clear summaries, smart flashcards, practice quizzes, and personalized study plans for exam preparation."
+    />
+    <meta property="og:title" content="StudyAI – AI Powered Study Companion" />
+    <meta
+      property="og:description"
+      content="Transform your notes and textbooks into clear summaries, smart flashcards, practice quizzes, and personalized study plans for exam preparation."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Plus Jakarta Sans (headings) and DM Sans (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <!-- ======================== NAVIGATION BAR ======================== -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <!-- Zone 1: Brand Logo -->
+        <a href="#home" class="brand-logo" aria-label="StudyAI Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </span>
+          <span class="brand-text">StudyAI</span>
+        </a>
+
+        <!-- Zone 2: Desktop Navigation Links -->
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+          <a href="#about" class="nav-link">About</a>
+        </nav>
+
+        <!-- Zone 3: Account Actions -->
+        <div class="nav-actions">
+          <button type="button" class="btn-text" data-open-modal="login">Login</button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-modal="signup">Get Started</button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#features" class="mobile-nav-link">Features</a>
+        <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <div class="mobile-nav-actions">
+          <button type="button" class="btn btn-outline full-width" data-open-modal="login">Login</button>
+          <button type="button" class="btn btn-primary full-width" data-open-modal="signup">Get Started</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ======================== HERO SECTION ======================== -->
+      <section class="hero-section" id="home">
+        <div class="container hero-grid">
+          <!-- Left Column: Copy & CTA Buttons -->
+          <div class="hero-content">
+            <h1 class="hero-title">Study Smarter, Not Harder.</h1>
+            <p class="hero-description">
+              Transform your notes and textbooks into summaries, flashcards and quizzes using AI.
+            </p>
+            <div class="hero-buttons">
+              <button type="button" class="btn btn-primary btn-lg" data-open-modal="signup">
+                Get Started
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+              <a href="#features" class="btn btn-secondary btn-lg">Explore Features</a>
+            </div>
+            <p class="hero-meta">
+              <span>Exam preparation</span>
+              <span aria-hidden="true">·</span>
+              <span>Lecture notes &amp; textbooks</span>
+              <span aria-hidden="true">·</span>
+              <span>Interactive review tools</span>
+            </p>
+          </div>
+
+          <!-- Right Column: AI Education Illustration -->
+          <div class="hero-visual">
+            <div class="hero-image-frame">
+              <img
+                src="/src/assets/images/studyai_hero_clean_v3_1798028362151.jpg"
+                alt="Modern editorial illustration of an open purple textbook and tablet connected by lavender ribbons to clean floating summary, flashcard, and quiz cards."
+                referrerpolicy="no-referrer"
+                class="hero-image"
+                loading="eager"
+              />
+              <div class="image-fallback" aria-hidden="true">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <span>StudyAI Learning Workspace</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== FEATURES SECTION ======================== -->
+      <section class="section features-section" id="features">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Core Tools</p>
+            <h2 class="section-title">Everything you need for focused exam prep</h2>
+            <p class="section-subtitle">
+              Turn dense reading material into structured study aids designed to save time and strengthen memory.
+            </p>
+          </div>
+
+          <!-- Four Feature Cards -->
+          <div class="features-grid">
+            <article class="feature-card" data-preview-target="summary" tabindex="0" role="button" aria-label="Preview AI Summary Generator">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <line x1="10" y1="9" x2="8" y2="9"></line>
+                </svg>
+              </div>
+              <h3 class="feature-title">AI Summary Generator</h3>
+              <p class="feature-desc">
+                Condenses long textbook chapters and lecture notes into clear bullet-point takeaways and key definitions.
+              </p>
+              <span class="feature-link-label">Try preview <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            </article>
+
+            <article class="feature-card" data-preview-target="flashcards" tabindex="0" role="button" aria-label="Preview Smart Flashcards">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="16" height="14" rx="2"></rect>
+                  <path d="M6 6V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"></path>
+                  <line x1="6" y1="11" x2="14" y2="11"></line>
+                  <line x1="6" y1="15" x2="11" y2="15"></line>
+                </svg>
+              </div>
+              <h3 class="feature-title">Smart Flashcards</h3>
+              <p class="feature-desc">
+                Converts important terms, formulas, and concepts into flippable cards built for active recall revision.
+              </p>
+              <span class="feature-link-label">Try preview <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            </article>
+
+            <article class="feature-card" data-preview-target="quiz" tabindex="0" role="button" aria-label="Preview AI Quiz Generator">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+              <h3 class="feature-title">AI Quiz Generator</h3>
+              <p class="feature-desc">
+                Creates practice multiple-choice questions straight from your syllabus with instant answer feedback.
+              </p>
+              <span class="feature-link-label">Try preview <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            </article>
+
+            <article class="feature-card" data-preview-target="planner" tabindex="0" role="button" aria-label="Preview Personalized Study Planner">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                  <polyline points="9 16 11 18 15 14"></polyline>
+                </svg>
+              </div>
+              <h3 class="feature-title">Personalized Study Planner</h3>
+              <p class="feature-desc">
+                Organizes subjects into manageable daily revision sessions aligned to your upcoming exam timetable.
+              </p>
+              <span class="feature-link-label">Try preview <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            </article>
+          </div>
+
+          <!-- Interactive Demo Preview (Great for college project presentation) -->
+          <div class="preview-panel" id="interactivePreview">
+            <div class="preview-top">
+              <div>
+                <p class="preview-kicker">Interactive Demo</p>
+                <h3 class="preview-heading">Preview how StudyAI turns one topic into study tools</h3>
+              </div>
+              <div class="preview-tabs" role="tablist" aria-label="Feature demo tabs">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="summary">Summary</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="flashcards">Flashcards</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="quiz">Quiz</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="planner">Planner</button>
+              </div>
+            </div>
+
+            <!-- Tab 1: Summary Preview -->
+            <div class="tab-pane active" id="pane-summary" role="tabpanel">
+              <div class="summary-demo">
+                <div class="summary-controls">
+                  <span class="demo-subject">Sample topic: Cell Respiration (Biology)</span>
+                  <div class="mode-switch" role="group" aria-label="Summary view format">
+                    <button type="button" class="mode-btn active" data-summary-mode="bullets">Key Points</button>
+                    <button type="button" class="mode-btn" data-summary-mode="definitions">Key Terms</button>
+                  </div>
+                </div>
+                <div id="summaryOutput" class="summary-output">
+                  <!-- Populated by main.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Flashcards Preview -->
+            <div class="tab-pane" id="pane-flashcards" role="tabpanel" hidden>
+              <div class="flashcard-demo">
+                <p class="demo-hint">Click the card to flip between the question and answer.</p>
+                <div class="flashcard-scene">
+                  <button type="button" class="flashcard-inner" id="flashcardBtn" aria-live="polite" aria-label="Flip flashcard">
+                    <div class="flashcard-face flashcard-front">
+                      <span class="card-side-label">Question</span>
+                      <p class="card-text" id="flashcardQuestion">Loading question...</p>
+                    </div>
+                    <div class="flashcard-face flashcard-back">
+                      <span class="card-side-label">Answer</span>
+                      <p class="card-text" id="flashcardAnswer">Loading answer...</p>
+                    </div>
+                  </button>
+                </div>
+                <div class="flashcard-controls">
+                  <button type="button" class="btn btn-outline btn-sm" id="prevCardBtn">Previous</button>
+                  <span class="card-counter" id="cardCounter">1 of 3</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="nextCardBtn">Next</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Quiz Preview -->
+            <div class="tab-pane" id="pane-quiz" role="tabpanel" hidden>
+              <div class="quiz-demo">
+                <div class="quiz-meta">
+                  <span class="demo-subject">Quick Practice Check</span>
+                  <span class="quiz-score" id="quizScore">Score: 0 / 2</span>
+                </div>
+                <h4 class="quiz-question" id="quizQuestion">Loading question...</h4>
+                <div class="quiz-options" id="quizOptions">
+                  <!-- Populated by main.js -->
+                </div>
+                <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+                <div class="quiz-actions">
+                  <button type="button" class="btn btn-outline btn-sm" id="nextQuestionBtn" hidden>Next Question</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="resetQuizBtn" hidden>Try Again</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Study Planner Preview -->
+            <div class="tab-pane" id="pane-planner" role="tabpanel" hidden>
+              <div class="planner-demo">
+                <div class="planner-header">
+                  <span class="demo-subject">Sample Revision Plan · Week Before Finals</span>
+                  <span class="planner-progress-text" id="plannerProgressText">1 of 4 completed</span>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill" id="plannerProgressFill"></div>
+                </div>
+                <ul class="planner-list" id="plannerList">
+                  <!-- Populated by main.js -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== HOW IT WORKS SECTION ======================== -->
+      <section class="section lavender-section" id="how-it-works">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Simple Workflow</p>
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">
+              Three straightforward steps take you from messy notes to a calm, structured revision plan.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-number">01</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="step-title">Upload Study Materials</h3>
+              <p class="step-desc">
+                Add your class notes, PDF handouts, or textbook chapters for any subject you are preparing to revise.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-number">02</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="step-title">Generate Learning Content</h3>
+              <p class="step-desc">
+                StudyAI organizes key ideas into concise summaries, ready-to-flip flashcards, and practice quiz questions.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-number">03</span>
+                <div class="step-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="step-title">Start Learning</h3>
+              <p class="step-desc">
+                Follow your daily study schedule, test your recall with quizzes, and walk into exams feeling prepared.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== ABOUT SECTION ======================== -->
+      <section class="section about-section" id="about">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-visual">
+              <div class="about-image-frame">
+                <img
+                  src="/src/assets/images/studyai_about_desk_1798028086289.jpg"
+                  alt="Bright university student desk with an open textbook, handwritten notes, laptop, and purple notebook."
+                  referrerpolicy="no-referrer"
+                  class="about-image"
+                  loading="lazy"
+                />
+                <div class="image-fallback" aria-hidden="true">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                  </svg>
+                  <span>Focused Exam Preparation</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-content">
+              <p class="section-kicker">About StudyAI</p>
+              <h2 class="section-title">Designed to make exam preparation calmer and more effective</h2>
+              <p class="about-text">
+                Students often spend more hours rewriting notes and deciding what to study next than actually understanding the material. StudyAI brings summarization, active recall, and scheduling into one quiet workspace.
+              </p>
+              <p class="about-text">
+                Created as a college project to demonstrate how Artificial Intelligence supports everyday education, StudyAI helps learners focus on core concepts, spot weak topics early through practice quizzes, and keep consistent study habits before finals.
+              </p>
+
+              <div class="about-highlights">
+                <div class="highlight-item">
+                  <h3 class="highlight-title">Active Recall</h3>
+                  <p class="highlight-desc">Flashcards and self-quizzes strengthen long-term memory better than passive rereading.</p>
+                </div>
+                <div class="highlight-item">
+                  <h3 class="highlight-title">Clear Structure</h3>
+                  <p class="highlight-desc">Summaries turn lengthy PDFs into digestible revision sheets you can review quickly.</p>
+                </div>
+                <div class="highlight-item">
+                  <h3 class="highlight-title">Consistent Habits</h3>
+                  <p class="highlight-desc">A balanced study planner reduces last-minute cramming by spreading topics across days.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== FINAL CTA SECTION ======================== -->
+      <section class="section cta-section">
+        <div class="container">
+          <div class="cta-card">
+            <h2 class="cta-title">Ready to Make Learning Smarter?</h2>
+            <p class="cta-description">
+              Organize your notes, review key concepts faster, and prepare for your next exam with confidence.
+            </p>
+            <button type="button" class="btn btn-white btn-lg" data-open-modal="signup">
+              Get Started
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================== FOOTER ======================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo" aria-label="StudyAI Home">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </span>
+            <span class="brand-text">StudyAI</span>
+          </a>
+          <p class="footer-tagline">AI-powered study companion for clearer notes, active recall, and focused exam preparation.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#about">About</a>
+          <button type="button" class="footer-link-btn" data-open-modal="login">Login</button>
+          <button type="button" class="footer-link-btn" data-open-modal="signup">Get Started</button>
+        </nav>
+      </div>
+
+      <div class="container footer-bottom">
+        <p class="copyright">&copy; 2026 StudyAI. All rights reserved.</p>
+        <p class="project-note">College Project Demonstration · Landing Page Prototype</p>
+      </div>
+    </footer>
+
+    <!-- ======================== LOGIN / SIGN UP MODAL ======================== -->
+    <div class="modal-backdrop" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitle">Create your StudyAI account</h2>
+          <p class="modal-subtitle" id="modalSubtitle">Demo preview only — no backend or database is connected yet.</p>
+        </div>
+
+        <form id="authForm" class="auth-form" novalidate>
+          <div class="form-group" id="nameFieldGroup">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Alex Rivera" autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <label for="emailInput">Email address</label>
+            <input type="email" id="emailInput" name="email" placeholder="you@university.edu" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="passwordInput">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="passwordInput" name="password" placeholder="At least 6 characters" autocomplete="current-password" required />
+              <button type="button" class="toggle-password" id="togglePasswordBtn" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <p class="form-error" id="formError" role="alert"></p>
+
+          <button type="submit" class="btn btn-primary full-width" id="modalSubmitBtn">Create Account</button>
+        </form>
+
+        <div class="form-success" id="formSuccess" hidden>
+          <div class="success-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <h3 id="successTitle">You are all set</h3>
+          <p id="successMessage">This is a frontend-only demonstration for StudyAI. No account data was stored.</p>
+          <button type="button" class="btn btn-secondary full-width" id="doneModalBtn">Back to Landing Page</button>
+        </div>
+
+        <p class="modal-switch" id="modalSwitch">
+          Already have an account?
+          <button type="button" class="link-btn" id="switchModeBtn">Login</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- Main JavaScript file -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

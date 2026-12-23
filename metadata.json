@@ -1,0 +1,6 @@
+{
+  "name": "StudyAI – AI Powered Study Companion",
+  "description": "Transform your notes and textbooks into clear summaries, smart flashcards, practice quizzes, and personalized study plans for exam preparation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
